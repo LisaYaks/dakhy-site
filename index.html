@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дахи — читацький паспорт для iPhone</title>
+<meta name="description" content="Дахи — читацький паспорт для iPhone без трекінгу й змагань. Дочитуєш книжку, і в паспорті з'являється штамп країни, де відбувається дія. З країн виростає твоє місто з дахів.">
+<meta property="og:title" content="Дахи — читацький паспорт подорожей">
+<meta property="og:description" content="Читання без поспіху: кожна дочитана книжка ставить штамп країни, а з країн виростає твоє місто з дахів.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://dakhy.app/">
+<meta property="og:image" content="https://dakhy.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dakhy.app/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBFAF7">
+<style>
+@font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(fonts/nunito-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(fonts/nunito-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Roboto Condensed';font-weight:700;font-display:swap;src:url(fonts/roboto-condensed-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Roboto Condensed';font-weight:700;font-display:swap;src:url(fonts/roboto-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light dark;
+--orange:#FF5B22;--blue:#3939FF;--gold:#F2BB05;--arctic:#AEE6ED;--royal:#DBB8FF;--onb:#14123A;
+--bg:light-dark(#FBFAF7,#0F0E24);--ink:light-dark(#14123A,#F4F2FF);--card:light-dark(#FFFFFF,#1A1936);
+--soft:light-dark(#F1EFF6,#1A1936);--mute:light-dark(#5E5D79,#A8A6C6);--line:light-dark(#E8E5EF,#2E2C58);
+--lilac:light-dark(#F7F1FF,#1C1A3C);--yellow:light-dark(#FFF4CC,#2B2616);--sky:light-dark(#E3F6F8,#15263A);
+--iv:light-dark(#7B3FE4,#C7A3FF);--ir:light-dark(#C23807,#FF8A5C);--ig:light-dark(#0E7C8A,#6FD6E3);--is:light-dark(#3939FF,#9A9AFF);
+--r:'Nunito',ui-rounded,'SF Pro Rounded',system-ui,sans-serif;--st:'Roboto Condensed','Arial Narrow',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--r);overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--r);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,4.8vw,54px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.note{background:var(--yellow);color:var(--ink);font-size:14px;text-align:center;padding:8px 16px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+nav .links{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+
+
+/* Ряд дахів, як RoofStrip у застосунку */
+.roofs{display:flex;gap:6px;align-items:flex-end;height:30px;overflow:hidden}
+.roofs i{flex:1;height:28px;clip-path:polygon(0 100%,0 50%,50% 0,100% 50%,100% 100%);background:var(--c);animation:rise .7s cubic-bezier(.2,.8,.3,1) both,bob 5s ease-in-out 1.2s infinite;animation-delay:calc(var(--i)*.12s),calc(1.2s + var(--i)*.4s)}
+.roofs i:nth-child(1){--c:var(--orange);--i:0}.roofs i:nth-child(2){--c:var(--blue);--i:1}.roofs i:nth-child(3){--c:var(--gold);--i:2}.roofs i:nth-child(4){--c:var(--arctic);--i:3}.roofs i:nth-child(5){--c:var(--royal);--i:4}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(3px)}}
+
+/* Hero */
+.hero{padding-top:clamp(28px,4vw,56px)}
+.hero .roofs{max-width:1160px;margin:0 auto clamp(32px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero .txt{display:grid;gap:26px}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);max-width:32em;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.cta small{font-size:14px;color:var(--mute);font-weight:600}
+.stage{position:relative;min-height:600px;display:flex;justify-content:center;align-items:center}
+.stage::before{content:"";position:absolute;inset:6% 6% 6%;border-radius:48px;background:var(--sky)}
+.stage .phone{width:min(280px,68%)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:540px}}
+
+.badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:12px;padding:8px 18px 8px 14px;min-height:56px;text-decoration:none;border:1px solid #A6A6A6}
+.badge svg{width:26px;height:26px;fill:#fff}
+.badge span{display:grid;line-height:1.05;font-family:-apple-system,'SF Pro Text','Helvetica Neue',Arial,sans-serif}
+.badge span small{font-size:12px;font-weight:500}
+.badge span b{font-size:23px;font-weight:600;letter-spacing:-.02em}
+.badge:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible,.shots:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.phone{position:relative;aspect-ratio:9/19.5;border-radius:44px;background:#14123A;padding:9px;box-shadow:0 24px 48px -24px rgba(20,18,58,.35)}
+.phone::before{content:"";position:absolute;top:19px;left:50%;translate:-50% 0;width:30%;height:22px;border-radius:14px;background:#000;z-index:2}
+.phone .scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#FBFAF7}
+.phone img,.phone video{width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* Штампи, як StampView: подвійний контур, чорнило, нахил */
+.stamp{position:absolute;display:grid;place-items:center;text-align:center;font-family:var(--st);font-weight:700;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--card) 82%,transparent);
+  border:3.5px solid var(--c);outline:1.4px solid var(--c);outline-offset:-10px;line-height:1.05;padding:10px 16px;rotate:var(--t);z-index:3;
+  animation:land .45s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d)}
+.stamp small{display:block;font-size:11px;letter-spacing:.06em}
+.stamp b{display:block;font-size:19px;margin:2px 0}
+.stamp.c{width:120px;height:120px;border-radius:50%}
+.stamp.o{width:146px;height:94px;border-radius:50%}
+.stamp.r{width:144px;height:88px;border-radius:9px}
+.stamp.r hr{border:0;border-top:1px solid var(--c);width:70%;margin:3px auto}
+.s1{--c:var(--iv);--t:-10deg;--d:.5s;left:0;top:14%}
+.s2{--c:var(--ir);--t:8deg;--d:.9s;right:-2%;top:6%}
+.s3{--c:var(--ig);--t:-6deg;--d:1.3s;right:-1%;top:58%}
+.s4{--c:var(--is);--t:11deg;--d:1.7s;left:3%;top:64%}
+@keyframes land{0%{opacity:0;transform:scale(1.5)}70%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:none}}
+@media(max-width:480px){.stamp{scale:.78}.s1{left:-5%}.s2{right:-6%}.s3{right:-5%}.s4{left:-4%}}
+
+.head{display:grid;gap:14px;max-width:640px;margin-bottom:clamp(36px,5vw,64px)}
+.head p{color:var(--mute);font-size:18px}
+
+/* Кроки: плоскі картки, як CardBox */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px 34px;display:grid;gap:12px;align-content:start}
+.step .n{font-size:14px;font-weight:700;color:var(--mute)}
+.step p{font-size:16px;color:var(--mute)}
+.step .ic{width:72px;height:72px;margin-bottom:10px;border-radius:22px;background:var(--f);display:grid;place-items:center;transition:transform .25s ease-out}
+.step:hover .ic{transform:translateY(-4px) rotate(-4deg)}
+.step .ic svg{width:40px;height:40px}
+.step:nth-child(1){--f:var(--yellow)}.step:nth-child(2){--f:var(--sky)}.step:nth-child(3){--f:var(--lilac)}
+
+/* Подарунки для дахів (RoofRewards) */
+.giftsw{margin-top:clamp(40px,5vw,64px);display:grid;gap:22px}
+.gl{color:var(--mute);font-size:17px;max-width:60ch}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px}
+.gift{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 10px 12px;display:grid;justify-items:center;gap:8px;text-align:center}
+.gift svg{width:64px;height:64px;overflow:visible}
+.gift figcaption{font-size:13px;font-weight:700;color:var(--mute);line-height:1.3}
+.bulb{animation:tw 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*.3s);transform-box:fill-box;transform-origin:center}
+.fly{animation:float 3.5s ease-in-out infinite}
+.vane{animation:sway 4s ease-in-out infinite;transform-origin:32px 28px}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.shine{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes float{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+
+/* Галерея */
+.gal{background:var(--soft)}
+.row{display:block}
+@media(min-width:960px){.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:28px}.shots figure{flex:none}.arrows{display:none!important}}
+.reel{display:grid;gap:14px;justify-items:center}
+.reel .phone{width:min(270px,100%)}
+.reel p,.shots figcaption{font-size:15px;color:var(--mute);text-align:center}
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 20px}
+.shots figure{flex:0 0 min(210px,62vw);margin:0;scroll-snap-align:start;display:grid;gap:14px}
+.shots figcaption b{display:block;color:var(--ink);font-size:17px}
+.shots .phone{border-radius:36px;padding:7px}
+.shots .phone .scr{border-radius:30px}
+.shots .phone::before{top:14px;height:17px}
+.arrows{display:flex;gap:10px;justify-content:flex-end}
+.arrows button{width:48px;height:48px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--blue);font:800 20px var(--r);cursor:pointer}
+.arrows button:hover{background:var(--bg)}
+
+/* Android */
+.and .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media(max-width:820px){.and .wrap{grid-template-columns:minmax(0,1fr)}}
+.and .head{margin:0}
+form{background:var(--lilac);border-radius:28px;padding:clamp(22px,3.5vw,40px);display:grid;gap:18px}
+label.f{display:grid;gap:8px;font-weight:700;font-size:15px}
+input[type=email]{font:600 17px var(--r);padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+.ok{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px;color:var(--mute);line-height:1.5;cursor:pointer;align-items:start}
+.ok input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue)}
+.ok a{color:var(--is);font-weight:700}
+form button{font:600 16px var(--r);min-height:52px;border:0;border-radius:18px;background:var(--orange);color:var(--onb);cursor:pointer}
+form button:disabled{opacity:.4;cursor:not-allowed}
+.msg{font-size:15px;font-weight:700;color:var(--ig);min-height:1.4em}
+.err{color:var(--ir)}
+
+
+.faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px);align-items:start}
+@media(max-width:820px){.faqw{grid-template-columns:minmax(0,1fr)}}
+.faqw .head{margin:0}
+.faq{display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 22px}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;min-height:52px;display:flex;align-items:center;list-style:none;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;color:var(--blue);font-size:24px;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 0 18px;max-width:60ch}
+.about{background:var(--soft)}
+.aboutw{display:grid;grid-template-columns:96px minmax(0,1fr);gap:28px;align-items:start;max-width:820px}
+.aboutw h2{margin-bottom:14px}
+.aboutw p{color:var(--mute);font-size:18px}
+.ava{width:96px;height:96px;border-radius:30px;background:var(--yellow);display:grid;place-items:center}
+
+.draft{margin-top:12px;font-size:14px!important;color:var(--ir)!important}
+@media(max-width:520px){.aboutw{grid-template-columns:minmax(0,1fr)}}
+.finalw{display:grid;justify-items:center;text-align:center;gap:18px}
+.finalw p{color:var(--mute);font-size:18px}
+
+nav .wrap{flex-wrap:wrap}
+.get{order:2;font-weight:700;font-size:15px;text-decoration:none;background:var(--orange);color:var(--onb);border-radius:14px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+nav .links{order:1}
+@media(max-width:720px){nav .wrap{gap:8px 12px;padding-bottom:6px}.get{margin-left:auto}nav .links{display:flex;order:3;width:100%;margin:0;gap:18px;overflow-x:auto;scrollbar-width:none;padding:4px 0 6px;font-size:14px}nav .links a{flex:none;white-space:nowrap}}
+.aboutw{grid-template-columns:minmax(0,320px) minmax(0,1fr)!important;align-items:end!important;gap:clamp(24px,5vw,64px)!important;max-width:980px!important}
+.ava{width:100%!important;height:auto!important;aspect-ratio:1/1.1;border-radius:0!important;background:none!important;position:relative;display:flex!important;align-items:flex-end;justify-content:center;overflow:hidden}
+.town{position:absolute;left:0;right:0;bottom:0;width:100%;height:82%}
+.ava img{position:relative;width:78%;height:auto}
+@media(max-width:620px){.aboutw{grid-template-columns:minmax(0,1fr)!important}.ava{max-width:320px;margin-inline:auto}}
+
+.reelc{position:relative;width:min(300px,70%);aspect-ratio:9/16;border-radius:32px;overflow:hidden;box-shadow:0 24px 48px -24px rgba(20,18,58,.35);z-index:2;background:var(--card)}
+.reelc video{width:100%;height:100%;object-fit:cover}
+#snd{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:rgba(20,18,58,.72);color:#fff;font:700 14px var(--r);cursor:pointer}
+.li{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+.li svg{width:24px;height:24px}
+.li:hover{text-decoration:underline}
+/* Низ: місто дахів */
+footer{border-top:1px solid var(--line);padding-bottom:40px}
+.city{display:block;width:100%;max-width:1160px;height:auto;margin:0 auto 40px}
+.smoke{animation:puff 3.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.smoke:nth-of-type(2){animation-delay:1.2s}
+@keyframes puff{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:.7}100%{opacity:0;transform:translateY(-22px) scale(1.3)}}
+.balloon{animation:float 5s ease-in-out infinite}
+.twinkle{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{0%,100%{opacity:1;transform:none}50%{opacity:.4;transform:scale(.8)}}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-start}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+footer a{font-weight:700}
+.muted{color:var(--mute);font-size:14px}
+footer .end{margin-left:auto;max-width:340px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Дахи">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="44" height="54" rx="12" fill="#3939FF" transform="rotate(-5 32 32)"/><path d="M22 28 31 19 42 26 42 36 22 37Z" fill="#F2BB05" transform="rotate(-5 32 32)"/><rect x="23" y="42" width="18" height="3.5" rx="1.75" fill="#E0DEFF" transform="rotate(-5 32 32)"/></svg>
+      Дахи
+    </a>
+    <a class="get" href="#final" id="get">Завантажити</a>
+    <div class="links"><a href="#how">Як це працює</a><a href="#screens">Екрани</a><a href="#faq">Запитання</a><a href="#about">Про мене</a><a href="#android">Android</a></div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="roofs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="txt">
+      <h1>Подорожі потребують часу. Читання теж.</h1>
+      <p class="lead">Дахи — читацький паспорт без трекінгу, планів і змагань. Дочитуєш книжку, і в паспорті з'являється штамп країни, де відбувається дія. Кожна країна стає будинком, і з дахів виростає твоє місто. Звідси й назва.</p>
+      <div class="cta">
+        <a class="badge store" href="#final" id="store" aria-label="Завантажити в App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.3-4.2zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
+          <span><small>Завантажте в</small><b>App Store</b></span>
+        </a>
+        <small>Безкоштовно · iPhone та iPad</small>
+      </div>
+      <div class="chips"><span class="chip">Без акаунта й реєстрації</span><span class="chip">Українська й світова література</span><span class="chip">Твої книжки бачиш тільки ти</span></div>
+    </div>
+    <div class="stage">
+      <div class="stamp c s1" aria-hidden="true"><span><small>1920–1950</small><b>Японія</b><small>Токіо</small></span></div>
+      <div class="stamp r s2" aria-hidden="true"><span><small>Улісс</small><b>Ірландія</b><hr><small>XX ст. · 08.12</small></span></div>
+      <div class="stamp o s3" aria-hidden="true"><span><small>Сто років самотності</small><b>Колумбія</b></span></div>
+      <div class="stamp c s4" aria-hidden="true"><span><small>1990-ті</small><b>Україна</b><small>Київ</small></span></div>
+      <div class="reelc"><video id="reel" src="img/reel.mp4" poster="img/reel.jpg" autoplay muted loop playsinline preload="auto" aria-label="Ролик про застосунок Дахи"></video></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Як це працює</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="18" height="46" rx="4" fill="#14123A"/><rect x="31" y="16" width="14" height="40" rx="4" fill="#FF5B22"/><rect x="47" y="12" width="9" height="44" rx="3" fill="#3939FF"/></svg></div>
+        <span class="n">Крок 1</span>
+        <h3>Додай книжку</h3>
+        <p>Знайди за назвою, автором чи штрихкодом. Уже ведеш список у Goodreads чи таблиці? Перенеси його одним файлом.</p>
+      </article>
+      <article class="step">
+        <div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#14123A" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#14123A" stroke-width="1.6"/><path d="M22 36 32 24 42 36Z" fill="#14123A"/></svg></div>
+        <span class="n">Крок 2</span>
+        <h3>Дочитай і отримай штамп</h3>
+        <p>У паспорті з'являється штамп країни, міста й епохи. Для багатьох книжок їх уже підказано, для решти їх можна додати за кілька секунд.</p>
+      </article>
+      <article class="step">
+        <div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 58V34l10-10 10 10v24Z" fill="#FF5B22"/><path d="M24 58V28l10-10 10 10v30Z" fill="#3939FF"/><path d="M42 58V38l8-8 8 8v20Z" fill="#14123A"/></svg></div>
+        <span class="n">Крок 3</span>
+        <h3>Будуй своє місто</h3>
+        <p>Кожна нова країна стає будинком на полиці. Дахів більшає разом із прочитаним, а твоїм містом можна поділитися в сториз.</p>
+      </article>
+    </div>
+    <div class="giftsw">
+      <p class="gl">За кожні п'ять відзнак місто отримує подарунок: нового жителя, деталь на даху чи нову палітру кольорів.</p>
+      <div class="gifts"><figure class="gift"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 64V44L32 26l28 18v20Z" fill="#AEE6ED"/><g transform="translate(18 30) scale(1 1)"><path d="M-9 2 L-14 6 L-8 5Z" fill="#5E5D79"/><ellipse cx="0" cy="0" rx="9" ry="6" fill="#8C8BA6"/><path d="M-6 -1 Q0 -5 5 0 Q0 2 -6 -1Z" fill="#5E5D79"/><circle cx="8" cy="-5" r="4.2" fill="#8C8BA6"/><circle cx="9.3" cy="-6" r="1" fill="#14123A"/><path d="M12 -5 l3 1 -3 1Z" fill="#F2BB05"/><path d="M-1 6v3M2 6v3" stroke="#14123A" stroke-width="1.2"/></g><g transform="translate(46 30) scale(-1 1)"><path d="M-9 2 L-14 6 L-8 5Z" fill="#5E5D79"/><ellipse cx="0" cy="0" rx="9" ry="6" fill="#8C8BA6"/><path d="M-6 -1 Q0 -5 5 0 Q0 2 -6 -1Z" fill="#5E5D79"/><circle cx="8" cy="-5" r="4.2" fill="#8C8BA6"/><circle cx="9.3" cy="-6" r="1" fill="#14123A"/><path d="M12 -5 l3 1 -3 1Z" fill="#F2BB05"/><path d="M-1 6v3M2 6v3" stroke="#14123A" stroke-width="1.2"/></g></svg><figcaption>Голуби</figcaption></figure><figure class="gift"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 64V44L32 26l28 18v20Z" fill="#3939FF"/><path d="M8 46Q20 54 32 44T56 46" stroke="#14123A" stroke-width="1.5" fill="none"/><circle class="bulb" style="--i:0" cx="12" cy="48.5" r="3.4" fill="#F2BB05"/><circle class="bulb" style="--i:1" cx="21" cy="50.5" r="3.4" fill="#FF5B22"/><circle class="bulb" style="--i:2" cx="32" cy="44.5" r="3.4" fill="#AEE6ED"/><circle class="bulb" style="--i:3" cx="43" cy="44" r="3.4" fill="#DBB8FF"/><circle class="bulb" style="--i:4" cx="52" cy="46.5" r="3.4" fill="#F2BB05"/></svg><figcaption>Гірлянда</figcaption></figure><figure class="gift"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 64V44L32 26l28 18v20Z" fill="#DBB8FF"/><g class="vane"><rect x="31" y="8" width="2.4" height="20" rx="1" fill="#14123A"/><circle cx="32.2" cy="8" r="2.6" fill="#F2BB05"/><path d="M16 14h28" stroke="#14123A" stroke-width="2.4"/><path d="M42 9l8 5-8 5Z" fill="#14123A"/><path d="M16 14l-4-5h6l3 5-3 5h-6Z" fill="#FF5B22"/></g></svg><figcaption>Флюгер</figcaption></figure><figure class="gift"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 64V44L32 26l28 18v20Z" fill="#F2BB05"/><g class="fly"><path d="M10 18 54 6 30 24Z" fill="#FFFFFF" stroke="#14123A" stroke-width="1.5" stroke-linejoin="round"/><path d="M30 24l4-10 20-8" stroke="#14123A" stroke-width="1.5" fill="none"/></g></svg><figcaption>Паперовий літачок</figcaption></figure><figure class="gift"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="5"><path d="M6 44a26 26 0 0 1 52 0" stroke="#FF5B22"/><path d="M12 44a20 20 0 0 1 40 0" stroke="#F2BB05"/><path d="M18 44a14 14 0 0 1 28 0" stroke="#3939FF"/></g><path d="M14 64V50l18-12 18 12v14Z" fill="#AEE6ED"/></svg><figcaption>Веселка</figcaption></figure><figure class="gift"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 64V44L32 26l28 18v20Z" fill="#FF5B22"/><path class="shine" d="M20 24 18 8l8 7 6-10 6 10 8-7-2 16Z" fill="#F2BB05" stroke="#14123A" stroke-width="1.2" stroke-linejoin="round"/></svg><figcaption>Корона</figcaption></figure><figure class="gift"><svg viewBox="0 0 64 64" aria-hidden="true"><clipPath id="rc"><path d="M4 64V44L32 26l28 18v20Z"/></clipPath><g clip-path="url(#rc)"><rect x="0" y="20" width="22" height="44" fill="#E2682F"/><rect x="22" y="20" width="20" height="44" fill="#1F5C5A"/><rect x="42" y="20" width="22" height="44" fill="#E9B42E"/></g><g fill="#EFA38C"><circle cx="14" cy="12" r="2.5"/><circle cx="32" cy="7" r="2"/><circle cx="50" cy="14" r="2.5"/></g></svg><figcaption>Палітра «Ретро 70-х»</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gal" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <h2>Що всередині</h2>
+    </div>
+    <div class="row">
+      <div>
+        <div class="shots" id="shots">
+          <figure><div class="phone"><div class="scr"><img src="img/passport.jpg" alt="Екран Читацький паспорт" loading="lazy"></div></div><figcaption><b>Паспорт</b>Усі штампи, країни й міста з твоїх книжок</figcaption></figure>
+          <figure><div class="phone"><div class="scr"><img src="img/countries.jpg" alt="Екран країн у порядку читання" loading="lazy"></div></div><figcaption><b>Країни</b>Найдальша країна й маршрут твого читання</figcaption></figure>
+          <figure><div class="phone"><div class="scr"><img src="img/shelf.jpg" alt="Екран Полиця" loading="lazy"></div></div><figcaption><b>Полиця</b>Що читаєш зараз і що вже прочитано</figcaption></figure>
+          <figure><div class="phone"><div class="scr"><img src="img/search.jpg" alt="Пошук книжки" loading="lazy"></div></div><figcaption><b>Пошук</b>Знайди книжку за назвою, автором чи штрихкодом</figcaption></figure>
+        </div>
+        <div class="arrows"><button type="button" id="prev" aria-label="Попередній екран">←</button><button type="button" id="next" aria-label="Наступний екран">→</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faqw">
+    <div class="head">
+      <h2>Часті запитання</h2>
+      <p>Є інше запитання? Пиши: lizardgenai@gmail.com</p>
+    </div>
+    <div class="faq">
+      <details open><summary>Це безкоштовно?</summary><p>Так. Дахи безкоштовні, без реклами й без підписки.</p></details>
+      <details><summary>Чи є в Дахах моя книжка?</summary><p>Шукай за назвою, автором чи штрихкодом: пошук охоплює українську й світову літературу. Якщо книжки немає, її можна додати вручну разом із країною, містом та епохою.</p></details>
+      <details><summary>Де зберігаються мої дані?</summary><p>Лише на твоєму телефоні. Акаунт не потрібен. Повну копію полиці можна будь-коли зберегти в таблицю чи файл у Налаштуваннях.</p></details>
+      <details><summary>Можна перенести бібліотеку з Goodreads?</summary><p>Так. Вивантаж список із Goodreads, Excel чи Google Таблиць у файл .csv і відкрий його в Дахах. Спершу побачиш, що розпізнано, і лише тоді підтвердиш.</p></details>
+      <details><summary>А якщо я читаю повільно?</summary><p>Тут немає цілей на рік, серій днів і рейтингів. Одна книжка на місяць — теж подорож.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap aboutw">
+    <div class="ava"><svg class="town" viewBox="0 0 300 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 260V196l28-24 28 24v64Z" fill="#F2BB05"/><path d="M244 260V186l28-24 28 24v74Z" fill="#FF5B22"/><path d="M48 260V100L150 24l102 76v160Z" fill="#3939FF"/></svg><img src="img/liza.webp" alt="Ліза Якнюнас, ілюстрований портрет" width="560" height="614" loading="lazy"></div>
+    <div>
+      <h2>Хто робить Дахи</h2>
+      <p>Я Ліза Якнюнас. Читачка, яка не любить змагань, і тренерка з ШІ-грамотності. Мені було цікаво створити власний застосунок і знайти людей, які теж читають без поспіху й рейтингів.</p>
+      <a class="li" href="https://www.linkedin.com/in/lisa-yakniunas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M7 10h2.4v7H7zM8.2 6.4a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.4-1.2 2.3 0 2.7 1.5 2.7 3.4V17H16v-3.4c0-.9 0-1.9-1.2-1.9s-1.4.9-1.4 1.9V17H11z" fill="#fff"/></svg>Ліза в LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section class="band final" id="final">
+  <div class="wrap finalw">
+    <h2>Почни з книжки, яку читаєш зараз</h2>
+    <p>Коли дочитаєш, у паспорті з'явиться перший штамп.</p>
+    <a class="badge store" href="#final" id="store2" aria-label="Завантажити в App Store">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.3-4.2zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
+      <span><small>Завантажте в</small><b>App Store</b></span>
+    </a>
+  </div>
+</section>
+
+<section class="band and" id="android">
+  <div class="wrap">
+    <div class="head">
+      <h2>Чекаєш на Android?</h2>
+      <p>Залиш пошту, і я напишу один раз, коли Дахи з'являться в Google Play. Без розсилок і реклами.</p>
+    </div>
+    <form id="wait" novalidate>
+      <label class="f" for="email">Твоя пошта
+        <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+      </label>
+      <label class="ok" for="consent">
+        <input type="checkbox" id="consent" name="consent" required>
+        <span>Погоджуюсь отримати лист про вихід Дахів на Android. Пошту використаємо лише для цього, відписатися можна будь-коли. Деталі в <a href="https://app.notion.com/p/4328bd6b3bab80adb3dbde98e7c004d8" target="_blank" rel="noopener">політиці конфіденційності</a>.</span>
+      </label>
+      <button type="submit" id="send" disabled>Напиши мені, коли буде</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <svg class="city" viewBox="0 -70 1160 270" aria-hidden="true"><rect x="205" y="18" width="14" height="40" fill="#14123A"/><circle class="smoke" cx="212" cy="8" r="7" fill="#C9C7DA"/><circle class="smoke" cx="214" cy="0" r="6" fill="#C9C7DA"/>
+<path class="twinkle" d="m703 -6 4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#F2BB05"/>
+<g class="balloon"><ellipse cx="860" cy="-40" rx="16" ry="20" fill="#FF5B22"/><path d="M860 -20q-4 20 2 40" stroke="#5E5D79" stroke-width="1.5" fill="none"/></g>
+<path d="M455 60 l-8 -6 l3 -10 l6 6 h6 l6 -6 l3 10 l-8 6Z" fill="#14123A"/><path d="M40 200V110L100.0 68L160 110V200Z" fill="#FF5B22"/><rect x="66" y="128" width="24" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="66" y="162" width="24" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="110" y="128" width="24" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="110" y="162" width="24" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><path d="M150 200V70L200.0 35L250 70V200Z" fill="#3939FF"/><rect x="172" y="88" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="172" y="122" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="172" y="156" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="208" y="88" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="208" y="122" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="208" y="156" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><path d="M270 200V120L325.0 82L380 120V200Z" fill="#F2BB05"/><rect x="294" y="138" width="22" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="294" y="172" width="22" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="334" y="138" width="22" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="334" y="172" width="22" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><path d="M400 200V90L445.0 58L490 90V200Z" fill="#AEE6ED"/><rect x="420" y="108" width="18" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="420" y="142" width="18" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="420" y="176" width="18" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="452" y="108" width="18" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="452" y="142" width="18" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="452" y="176" width="18" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><path d="M510 200V105L570.0 63L630 105V200Z" fill="#DBB8FF"/><rect x="536" y="123" width="24" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="536" y="157" width="24" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="580" y="123" width="24" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="580" y="157" width="24" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><path d="M650 200V75L700.0 40L750 75V200Z" fill="#FF5B22"/><rect x="672" y="93" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="672" y="127" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="672" y="161" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="708" y="93" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="708" y="127" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="708" y="161" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><path d="M770 200V115L825.0 76L880 115V200Z" fill="#3939FF"/><rect x="794" y="133" width="22" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="794" y="167" width="22" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="834" y="133" width="22" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="834" y="167" width="22" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><path d="M900 200V85L947.5 52L995 85V200Z" fill="#F2BB05"/><rect x="921" y="103" width="19" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="921" y="137" width="19" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="921" y="171" width="19" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="955" y="103" width="19" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="955" y="137" width="19" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="955" y="171" width="19" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><path d="M1015 200V110L1065.0 75L1115 110V200Z" fill="#AEE6ED"/><rect x="1037" y="128" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="1037" y="162" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="1073" y="128" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="1073" y="162" width="20" height="16" rx="4" fill="#FBFAF7" opacity=".85"/><rect x="0" y="198" width="1160" height="4" fill="#E8E5EF"/></svg>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top">Дахи</a>
+      <p class="muted">Читацький паспорт подорожей для iPhone та iPad</p>
+    </div>
+    <ul>
+      <li><a href="https://app.notion.com/p/4328bd6b3bab80adb3dbde98e7c004d8" target="_blank" rel="noopener">Політика конфіденційності</a></li>
+      <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Умови використання (Apple EULA)</a></li>
+      <li class="muted">Підтримка: lizardgenai@gmail.com</li>
+    </ul>
+    <p class="muted end">© 2026 Дахи. Apple, логотип Apple та App Store є торговельними марками Apple Inc.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const email = $('email'), consent = $('consent'), send = $('send'), msg = $('msg'), shots = $('shots');
+  const sync = () => { send.disabled = !consent.checked; };
+  consent.addEventListener('change', sync); sync();
+  // Налаштування сайту. Заповнюються, коли будуть готові.
+  const CONFIG = {
+    appStoreUrl: '',          // посилання на Дахи в App Store, напр. https://apps.apple.com/ua/app/id0000000000
+    mailerlite: { account: '', form: '' }  // ID акаунта й ID вбудованої форми MailerLite (не API-ключ)
+  };
+  if (CONFIG.appStoreUrl) {
+    for (const a of document.querySelectorAll('.store')) { a.href = CONFIG.appStoreUrl; a.target = '_blank'; a.rel = 'noopener'; }
+    $('get').href = CONFIG.appStoreUrl;
+  }
+  $('wait').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!email.checkValidity() || !email.value) { msg.className = 'msg err'; msg.textContent = 'Перевір адресу пошти.'; email.focus(); return; }
+    const { account, form } = CONFIG.mailerlite;
+    if (!account || !form) { msg.className = 'msg err'; msg.textContent = 'Форма ще не підключена. Спробуй трохи згодом.'; return; }
+    const body = new FormData();
+    body.append('fields[email]', email.value.trim());
+    body.append('ml-submit', '1');
+    body.append('anticsrf', 'true');
+    send.disabled = true; msg.className = 'msg'; msg.textContent = 'Надсилаю…';
+    try {
+      await fetch(`https://assets.mailerlite.com/jsonp/${encodeURIComponent(account)}/forms/${encodeURIComponent(form)}/subscribe`, { method: 'POST', body, mode: 'no-cors' });
+      msg.textContent = 'Дякую! Перевір пошту й підтверди підписку.';
+      e.target.reset();
+    } catch {
+      msg.className = 'msg err'; msg.textContent = 'Не вдалося надіслати. Перевір інтернет і спробуй ще раз.';
+    }
+    sync();
+  });
+  const step = d => shots.scrollBy({ left: d * (shots.querySelector('figure').offsetWidth + 18), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const reel = $('reel');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { reel.removeAttribute('autoplay'); reel.pause(); reel.controls = true; }
+  $('prev').addEventListener('click', () => step(-1));
+  $('next').addEventListener('click', () => step(1));
+  shots.tabIndex = 0;
+  shots.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+}
+</script>
+</body>
+</html>
