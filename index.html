@@ -52,7 +52,7 @@ p{margin:0}
 .note{background:var(--yellow);color:var(--ink);font-size:14px;text-align:center;padding:8px 16px}
 
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:calc(1160px + 2 * max(5vw,16px))}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
 .logo svg{width:34px;height:34px}
 nav .links{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
@@ -125,7 +125,7 @@ nav .links a:hover{color:var(--ink)}
 /* Подарунки для дахів (RoofRewards) */
 .giftsw{margin-top:clamp(40px,5vw,64px);display:grid;gap:22px}
 .gl{color:var(--mute);font-size:17px;max-width:60ch}
-.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:14px}
 .gift{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 10px 12px;display:grid;justify-items:center;gap:8px;text-align:center}
 .gift svg{width:64px;height:64px;overflow:visible}
 .gift figcaption{font-size:13px;font-weight:700;color:var(--mute);line-height:1.3}
@@ -139,7 +139,6 @@ nav .links a:hover{color:var(--ink)}
 /* Галерея */
 .gal{background:var(--soft)}
 .row{display:block}
-@media(min-width:960px){.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:28px}.shots figure{flex:none}.arrows{display:none!important}}
 .reel{display:grid;gap:14px;justify-items:center}
 .reel .phone{width:min(270px,100%)}
 .reel p,.shots figcaption{font-size:15px;color:var(--mute);text-align:center}
@@ -149,6 +148,7 @@ nav .links a:hover{color:var(--ink)}
 .shots .phone{border-radius:36px;padding:7px}
 .shots .phone .scr{border-radius:30px}
 .shots .phone::before{top:14px;height:17px}
+@media(min-width:960px){.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:28px}.shots figure{flex:none;justify-items:center}.shots .phone{width:min(240px,100%)}.arrows{display:none!important}}
 .arrows{display:flex;gap:10px;justify-content:flex-end}
 .arrows button{width:48px;height:48px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--blue);font:800 20px var(--r);cursor:pointer}
 .arrows button:hover{background:var(--bg)}
