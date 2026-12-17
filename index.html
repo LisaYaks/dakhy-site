@@ -231,7 +231,7 @@ footer .end{margin-left:auto;max-width:340px}
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="44" height="54" rx="12" fill="#3939FF" transform="rotate(-5 32 32)"/><path d="M22 28 31 19 42 26 42 36 22 37Z" fill="#F2BB05" transform="rotate(-5 32 32)"/><rect x="23" y="42" width="18" height="3.5" rx="1.75" fill="#E0DEFF" transform="rotate(-5 32 32)"/></svg>
       Дахи
     </a>
-    <a class="get" href="#final" id="get">Завантажити</a>
+    <a class="get" href="https://apps.apple.com/app/id6848600731" id="get" target="_blank" rel="noopener">Завантажити</a>
     <div class="links"><a href="#how">Як це працює</a><a href="#screens">Екрани</a><a href="#faq">Запитання</a><a href="#about">Про мене</a><a href="#android">Android</a></div>
   </div>
 </nav>
@@ -243,7 +243,7 @@ footer .end{margin-left:auto;max-width:340px}
       <h1>Подорожі потребують часу. Читання теж.</h1>
       <p class="lead">Дахи — читацький паспорт без трекінгу, планів і змагань. Дочитуєш книжку, і в паспорті з'являється штамп країни, де відбувається дія. Кожна країна стає будинком, і з дахів виростає твоє місто. Звідси й назва.</p>
       <div class="cta">
-        <a class="badge store" href="#final" id="store"><img src="img/app-store-badge-ua.svg" alt="Завантажте в App Store" width="166" height="56"></a>
+        <a class="badge store" href="https://apps.apple.com/app/id6848600731" id="store" target="_blank" rel="noopener"><img src="img/app-store-badge-ua.svg" alt="Завантажте в App Store" width="166" height="56"></a>
         <small>Безкоштовно · iPhone та iPad</small>
       </div>
       <div class="chips"><span class="chip">Без акаунта й реєстрації</span><span class="chip">Українська й світова література</span><span class="chip">Твої книжки бачиш тільки ти</span></div>
@@ -340,7 +340,7 @@ footer .end{margin-left:auto;max-width:340px}
   <div class="wrap finalw">
     <h2>Почни з книжки, яку читаєш зараз</h2>
     <p>Коли дочитаєш, у паспорті з'явиться перший штамп.</p>
-    <a class="badge store" href="#final" id="store2"><img src="img/app-store-badge-ua.svg" alt="Завантажте в App Store" width="166" height="56"></a>
+    <a class="badge store" href="https://apps.apple.com/app/id6848600731" id="store2" target="_blank" rel="noopener"><img src="img/app-store-badge-ua.svg" alt="Завантажте в App Store" width="166" height="56"></a>
   </div>
 </section>
 
@@ -391,12 +391,12 @@ footer .end{margin-left:auto;max-width:340px}
   consent.addEventListener('change', sync); sync();
   // Налаштування сайту. Заповнюються, коли будуть готові.
   const CONFIG = {
-    appStoreUrl: '',          // посилання на Дахи в App Store, напр. https://apps.apple.com/ua/app/id0000000000
+    appStoreUrl: 'https://apps.apple.com/app/id6848600731',          // посилання на Дахи в App Store
     mailerlite: { account: '', form: '' }  // ID акаунта й ID вбудованої форми MailerLite (не API-ключ)
   };
   if (CONFIG.appStoreUrl) {
     for (const a of document.querySelectorAll('.store')) { a.href = CONFIG.appStoreUrl; a.target = '_blank'; a.rel = 'noopener'; }
-    $('get').href = CONFIG.appStoreUrl;
+    const get = $('get'); get.href = CONFIG.appStoreUrl; get.target = '_blank'; get.rel = 'noopener';
   }
   $('wait').addEventListener('submit', async e => {
     e.preventDefault();
