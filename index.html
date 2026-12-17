@@ -410,7 +410,7 @@ footer .end{margin-left:auto;max-width:340px}
     send.disabled = true; msg.className = 'msg'; msg.textContent = 'Надсилаю…';
     try {
       await fetch(`https://assets.mailerlite.com/jsonp/${encodeURIComponent(account)}/forms/${encodeURIComponent(form)}/subscribe`, { method: 'POST', body, mode: 'no-cors' });
-      msg.textContent = 'Дякую! Перевір пошту й підтверди підписку.';
+      msg.textContent = 'Дякую, пошту збережено. Коли Дахи вийдуть на Android, я напишу один лист.';
       e.target.reset();
     } catch {
       msg.className = 'msg err'; msg.textContent = 'Не вдалося надіслати. Перевір інтернет і спробуй ще раз.';
