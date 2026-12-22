@@ -213,33 +213,64 @@ nav .links{order:1}
 .li:hover{text-decoration:underline}
 /* Низ: місто дахів */
 footer{border-top:1px solid var(--line);padding-bottom:40px}
-.city{display:block;width:100%;max-width:1160px;height:auto;margin:0 auto 40px}
-.smoke{animation:puff 3.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
-.smoke:nth-of-type(2){animation-delay:1.2s}
-@keyframes puff{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:.7}100%{opacity:0;transform:translateY(-22px) scale(1.3)}}
-.balloon{animation:float 5s ease-in-out infinite}
-.twinkle{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes tw{0%,100%{opacity:1;transform:none}50%{opacity:.4;transform:scale(.8)}}
-
-.cityhd{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.cityhd p{max-width:60ch;margin:0}
-.cityhd .ghost{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 14px var(--r);cursor:pointer}
-.cityscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-@media(max-width:760px){.city{min-width:760px}}
-.city .it{cursor:grab;touch-action:none;outline:none}
-.city .it:focus-visible .lift{filter:drop-shadow(0 0 3px #3939FF)}
-.city .it .pos{transition:transform .28s cubic-bezier(.2,.8,.3,1)}
-.city .it.drag .pos{transition:none}
-.city .it.drag{cursor:grabbing}
-.city .it.drag .lift{filter:drop-shadow(0 6px 5px rgba(20,18,58,.28))}
-.city .it.land .lift{animation:thud .4s ease-out}
+/* Гра «Моє місто» */
+#cityGame{max-width:1160px;margin:0 auto}
+#cityGame .cityhd{padding:0 0 14px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+#cityGame .cityhd h2{margin:0 0 4px}
+#cityGame .cityhd p{margin:0;color:var(--mute);max-width:62ch}
+#cityGame .cityhd .btns{display:flex;gap:8px}
+#cityGame .ghost{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 14px var(--r);cursor:pointer}
+#cityGame .game{padding:0 0 24px;position:relative}
+#cityGame svg.city{display:block;width:100%;height:auto;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+#cityGame .city .it{cursor:grab;touch-action:none;outline:none}
+#cityGame .city .it:focus-visible .lift{filter:drop-shadow(0 0 3px #3939FF)}
+#cityGame .city .it .pos{transition:transform .25s cubic-bezier(.2,.8,.3,1)}
+#cityGame .city .it.drag .pos{transition:none}
+#cityGame .city .it.drag{cursor:grabbing}
+#cityGame .city .it.drag .lift{filter:drop-shadow(0 6px 5px rgba(20,18,58,.28))}
+#cityGame .city .it.land .lift{animation:thud .4s ease-out}
 @keyframes thud{0%{transform:translateY(-6px)}60%{transform:translateY(2px)}100%{transform:none}}
-.win{fill:#FBFAF7;fill-opacity:.55;transition:fill .25s,fill-opacity .25s}
-.win.on{fill:#FFD84D;fill-opacity:1}
-.wag{animation:wag 1s ease-in-out infinite;transform-box:fill-box;transform-origin:left bottom}
+#cityGame .win{transition:fill .25s,fill-opacity .25s;cursor:pointer}
+#cityGame .glow{transition:opacity .3s;pointer-events:none;filter:blur(3px)}
+#cityGame .ns{display:none;animation:tw 3s ease-in-out infinite}
+#cityGame .scene{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;border-radius:28px;transition:background .5s;padding:8px 0 0}
+#cityGame .night .scene{background:linear-gradient(#2A2870,#5B4FA0)}
+#cityGame .night .ns{display:inline}
+#cityGame .night .bd{filter:brightness(.58) saturate(.95)}
+#cityGame .night .win:not(.on){fill:#0B0A2A;fill-opacity:.7}
+#cityGame .night .glow{filter:blur(4px)}
+#cityGame .night .glow[opacity='1']{fill:#FFD84D}
+#cityGame .night .gl{fill:#8E86C9}
+#cityGame .modebtn{display:inline-flex;align-items:center;gap:8px}
+#cityGame .modebtn svg{width:20px;height:20px}
+#cityGame .cap{font:700 12.5px var(--r);fill:var(--ink);text-anchor:middle}
+#cityGame .cap2{font:700 11px var(--r);fill:var(--mute);text-anchor:middle}
+#cityGame .smoke{animation:puff 3.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+#cityGame .smoke.b{animation-delay:1.2s}
+#cityGame .fl{animation:float 5s ease-in-out infinite}
+#cityGame .tw{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#cityGame .bulb{animation:tw 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*.3s);transform-box:fill-box;transform-origin:center}
+#cityGame .wag{animation:wag 1s ease-in-out infinite;transform-box:fill-box;transform-origin:left bottom}
 @keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
-.wave{animation:wv 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+#cityGame .wave{animation:wv 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
 @keyframes wv{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}
+#cityGame .vane{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+#cityGame .tray{position:sticky;bottom:8px;z-index:5;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px -12px rgba(20,18,58,.3);padding:10px 12px 12px}
+#cityGame .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+#cityGame .tabs::-webkit-scrollbar{display:none}
+#cityGame .tab{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font:700 14px var(--r);color:var(--mute);cursor:pointer}
+#cityGame .tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#cityGame .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+#cityGame .titem{position:relative;display:grid;justify-items:center;gap:2px;padding:6px 2px 4px;border:1px solid var(--line);border-radius:14px;background:#FBFAF7;font:700 11.5px/1.2 var(--r);color:#14123A;cursor:grab;touch-action:pan-y;text-align:center}
+#cityGame .titem svg{width:46px;height:46px;overflow:visible;pointer-events:none}
+#cityGame .titem .cnt{color:#5E5D79;position:absolute;top:3px;right:5px;font-size:11px;color:var(--mute)}
+#cityGame .titem:disabled{opacity:.35;cursor:not-allowed}
+#cityGame .titem span.n{pointer-events:none}
+#cityGame .tip{margin:8px 2px 0;font-size:12.5px;color:var(--mute)}
+@media(max-width:900px){#cityGame svg.city{min-width:980px}}
+@media(max-width:600px){#cityGame .tray{padding:8px 10px 10px;border-radius:18px}#cityGame .items{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none}#cityGame .items::-webkit-scrollbar{display:none}#cityGame .titem{flex:0 0 76px}#cityGame .tip{display:none}#cityGame #cityGame .cityhd p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#cityGame *{animation:none!important;transition:none!important}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-start}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
 footer a{font-weight:700}
@@ -390,11 +421,15 @@ footer .end{margin-left:auto;max-width:340px}
 </section>
 
 <footer class="band">
-  <div class="wrap cityhd">
-    <p class="muted"><b>Збери власне місто.</b> Перетягни кота, собаку, гірлянду чи кульку на будь-який дах, а на вікнах клікай, щоб запалити світло.</p>
-    <button type="button" id="cityReset" class="ghost">Почати спочатку</button>
-  </div>
-  <div class="cityscroll"><svg class="city" id="city" viewBox="0 -70 1160 380" role="group" aria-label="Місто з дахів. Атрибути можна перетягувати на дахи, вікна запалюються кліком."><g id="cityTrayBg"></g><g id="cityBack"></g><g id="cityHouses"></g><g id="cityItems"></g></svg></div>
+  <div id="cityGame"><div class="cityhd">
+  <div><h2>Збери власне місто</h2><p>Перетягни кота, дерево, кульку чи гірлянду з нижньої панелі на будинок: на дах, у двір або в небо. На вікнах клікай, щоб запалити світло.</p></div>
+  <div class="btns"><button class="ghost modebtn" id="cityMode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" id="modeIc"></svg><span id="modeTx">Ніч</span></button><button class="ghost" id="cityClear" type="button">Прибрати все</button><button class="ghost" id="cityReset" type="button">Почати спочатку</button></div>
+</div>
+<div class="game" id="game">
+  <div class="scene"><svg class="city" id="city" role="group" aria-label="Місто з будинків. Елементи можна перетягувати на дахи, у двір і в небо, вікна запалюються кліком."><g id="gLabels"></g><g id="gHouses"></g><g id="gItems"></g></svg></div>
+  <div class="tray" id="tray"><div class="tabs" id="tabs" role="tablist"></div><div class="items" id="items"></div>
+    <p class="tip">Торкнися елемента, щоб він з'явився в місті, і перетягни куди хочеш. Щоб прибрати, відтягни його за межі міста.</p></div>
+</div></div>
   <div class="wrap">
     <div>
       <a class="logo" href="#top">Дахи</a>
@@ -452,112 +487,173 @@ footer .end{margin-left:auto;max-width:340px}
   shots.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 }
 
-// Інтерактивне місто внизу: атрибути перетягуються на дахи, вікна запалюються кліком.
 (() => {
-  const svg = document.getElementById('city');
-  if (!svg) return;
-  const NS = 'http://www.w3.org/2000/svg', KEY = 'dakhy-city-v1', GROUND = 200, TRAY_Y = 212, TRAY_BASE = 292;
-  const H = [[40,120,110,68,'#FF5B22'],[150,100,70,35,'#3939FF'],[270,110,120,82,'#F2BB05'],[400,90,90,58,'#AEE6ED'],[510,120,105,63,'#DBB8FF'],[650,100,75,40,'#FF5B22'],[770,110,115,76,'#3939FF'],[900,95,85,52,'#F2BB05'],[1015,100,110,75,'#AEE6ED']]
-    .map(([x, w, eave, apex, c]) => ({ x, w, eave, apex, c, mid: x + w / 2 }));
-  const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const roofY = (h, x) => h.eave - (h.eave - h.apex) * (1 - Math.min(1, Math.abs(x - h.mid) / (h.w / 2)));
-  const houseAt = x => H.find(h => x >= h.x && x <= h.x + h.w);
-  const nearest = x => H.reduce((b, h) => Math.abs(h.mid - x) < Math.abs(b.mid - x) ? h : b, H[0]);
+const NS='http://www.w3.org/2000/svg',KEY='dakhy-city-v3',CW=140,HX=24,HW=92,RW=[3,4,2,4,3,4,2,3,4],hhOf=h=>19+27*RW[h],GY=70+hhOf(1),CH=GY+16;
+const COLORS=['#FF5B22','#3939FF','#F2BB05','#AEE6ED','#DBB8FF'];
+const NAMES=['Україна','США','Японія','Єгипет','Індія','Ірландія','Франція','Італія','Бразилія'];
+const N=NAMES.length;
+const $=id=>document.getElementById(id),svg=$('city'),gH=$('gHouses'),gI=$('gItems'),gL=$('gLabels');
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dots=()=>{const c=['#F2BB05','#FF5B22','#AEE6ED','#DBB8FF'];return c.concat(c).slice(0,7).map((f,i)=>`<circle class="bulb" style="--i:${i}" cx="${-33+i*11}" cy="0" r="2.8" fill="${f}"/>`).join('')};
+// Елементи. Початок координат — середина низу. s: слоти roof/ground/sky/wall; m: максимум; g: вкладка
+const T=[
+{id:'cat',n:'Кіт',g:'pets',s:'roof ground',m:1,w:34,h:30,a:'<g class="fl"><path d="M-11 0Q-12-12-4-13H4Q10-12 10 0Z" fill="#14123A"/><circle cx="5" cy="-17" r="6" fill="#14123A"/><path d="M1.5-21 2-29 7-23ZM10.5-21 10-29 5-23Z" fill="#14123A"/><circle cx="3.5" cy="-17.5" r="1" fill="#F2BB05"/><circle cx="7" cy="-17.5" r="1" fill="#F2BB05"/><path d="M-10-2Q-20-4-17-14" stroke="#14123A" stroke-width="3" stroke-linecap="round" fill="none"/></g>'},
+{id:'dog',n:'Пес',g:'pets',s:'ground roof',m:1,w:46,h:34,a:'<rect x="-9" y="-7" width="3.6" height="7" fill="#B9773A"/><rect x="5" y="-7" width="3.6" height="7" fill="#B9773A"/><path class="wag" d="M-12-14Q-21-21-17-27" stroke="#D99A5B" stroke-width="3.2" stroke-linecap="round" fill="none"/><ellipse cx="0" cy="-12" rx="13" ry="7" fill="#D99A5B"/><circle cx="13" cy="-21" r="6.2" fill="#D99A5B"/><ellipse cx="9.5" cy="-21" rx="2.6" ry="5" fill="#8A5A2B" transform="rotate(14 9.5 -21)"/><ellipse cx="19" cy="-18.5" rx="3.6" ry="2.6" fill="#F6D7A8"/><circle cx="21.2" cy="-19.4" r="1.3" fill="#14123A"/><circle cx="14.6" cy="-22.6" r="1.1" fill="#14123A"/>'},
+{id:'hare',n:'Заєць',g:'pets',s:'ground roof',m:1,w:34,h:36,a:'<ellipse cx="-2" cy="-9" rx="11" ry="8" fill="#B9A58F"/><circle cx="-12" cy="-10" r="3.4" fill="#fff"/><circle cx="8" cy="-17" r="5.5" fill="#B9A58F"/><ellipse cx="5.5" cy="-28" rx="2.1" ry="6.5" fill="#B9A58F"/><ellipse cx="10.5" cy="-28" rx="2.1" ry="6.5" fill="#A8957F"/><circle cx="10" cy="-18" r="1" fill="#14123A"/><rect x="3" y="-3" width="4" height="3" rx="1.5" fill="#A8957F"/>'},
+{id:'teddy',n:'Ведмедик',g:'pets',s:'roof ground',m:1,w:30,h:36,a:'<circle cx="-6.5" cy="-33" r="3.4" fill="#B9773A"/><circle cx="6.5" cy="-33" r="3.4" fill="#B9773A"/><ellipse cx="0" cy="-12" rx="9.5" ry="10.5" fill="#B9773A"/><circle cx="0" cy="-27" r="8" fill="#B9773A"/><circle cx="0" cy="-25" r="3.6" fill="#F0C48F"/><circle cx="0" cy="-26" r="1.2" fill="#14123A"/><circle cx="-3" cy="-29" r="1" fill="#14123A"/><circle cx="3" cy="-29" r="1" fill="#14123A"/><circle cx="-10" cy="-14" r="3.4" fill="#B9773A"/><circle cx="10" cy="-14" r="3.4" fill="#B9773A"/><ellipse cx="0" cy="-10" rx="5" ry="6" fill="#F0C48F"/><rect x="-9" y="-2" width="6" height="2" rx="1" fill="#8A5A2B"/><rect x="3" y="-2" width="6" height="2" rx="1" fill="#8A5A2B"/>'},
+{id:'pigeons',n:'Голуби',g:'pets',s:'roof',m:1,w:40,h:16,a:'<g><ellipse cx="-9" cy="-6" rx="7" ry="4.5" fill="#8C8BA6"/><circle cx="-3" cy="-10" r="3.4" fill="#8C8BA6"/><path d="M0-10l3 1-3 1Z" fill="#F2BB05"/><path d="M-15-6-20-3-14-3Z" fill="#5E5D79"/><path d="M-11 0v-2M-8 0v-2" stroke="#14123A" stroke-width="1"/></g><g transform="scale(-1 1) translate(-6 0)"><ellipse cx="-9" cy="-6" rx="7" ry="4.5" fill="#8C8BA6"/><circle cx="-3" cy="-10" r="3.4" fill="#8C8BA6"/><path d="M0-10l3 1-3 1Z" fill="#F2BB05"/><path d="M-15-6-20-3-14-3Z" fill="#5E5D79"/></g>'},
+{id:'flowers',n:'Квіти',g:'deco',s:'ground roof',m:6,w:26,h:36,a:'<path d="M-4-10Q-5-18-7-24M0-10V-28M4-10Q5-17 7-22" stroke="#2FA36B" stroke-width="1.8" fill="none"/><circle cx="-7" cy="-26" r="4.2" fill="#DBB8FF"/><circle cx="0" cy="-30" r="4.2" fill="#F2BB05"/><circle cx="7" cy="-24" r="4.2" fill="#FF7FA8"/><circle cx="-7" cy="-26" r="1.4" fill="#fff"/><circle cx="0" cy="-30" r="1.4" fill="#fff"/><circle cx="7" cy="-24" r="1.4" fill="#fff"/><path d="M-9 0-7-10H7L9 0Z" fill="#E2682F"/>'},
+{id:'cactus',n:'Кактус',g:'deco',s:'ground roof',m:3,w:28,h:34,a:'<path d="M-5-12h-6v-8M5-16h6v-8" stroke="#3E9B5B" stroke-width="4.4" stroke-linecap="round" fill="none"/><rect x="-5" y="-30" width="10" height="26" rx="5" fill="#3E9B5B"/><path d="M-7 0-6-8H6L7 0Z" fill="#E2682F"/><circle cx="0" cy="-30" r="2" fill="#FF7FA8"/>'},
+{id:'garland',n:'Гірлянда',g:'deco',s:'wall',m:3,w:80,h:8,a:'DOTS'},
+{id:'flag',n:'Прапорець',g:'deco',s:'roof',m:1,w:28,h:42,a:'<rect x="-1" y="-40" width="2" height="40" fill="#14123A"/><g class="wave"><rect x="1" y="-40" width="22" height="7" fill="#3939FF"/><rect x="1" y="-33" width="22" height="7" fill="#F2BB05"/></g>'},
+{id:'crown',n:'Корона',g:'deco',s:'roof',m:1,w:28,h:20,a:'<path d="M-10 0V-14L-5-8 0-16 5-8 10-14V0Z" fill="#F2BB05" stroke="#14123A" stroke-width="1.2" stroke-linejoin="round"/>'},
+{id:'laundry',n:'Білизна',g:'roof',s:'roof',m:2,w:44,h:26,a:'<rect x="-21" y="-22" width="2" height="22" fill="#14123A" opacity=".5"/><rect x="19" y="-22" width="2" height="22" fill="#14123A" opacity=".5"/><path d="M-20-21Q0-18 20-21" stroke="#14123A" stroke-width="1" opacity=".6" fill="none"/><rect x="-14" y="-20" width="8" height="10" fill="#FF5B22"/><rect x="-3" y="-19.5" width="10" height="8" fill="#AEE6ED"/><rect x="10" y="-19.5" width="7" height="11" fill="#F2BB05"/>'},
+{id:'chimney',n:'Димар',g:'roof',s:'roof',m:2,w:20,h:56,a:'<rect x="-7" y="-30" width="14" height="30" fill="#14123A"/><rect x="-9" y="-32" width="18" height="4" fill="#14123A"/><circle class="smoke" cx="0" cy="-40" r="6" fill="#C9C7DA"/><circle class="smoke b" cx="2" cy="-48" r="5" fill="#C9C7DA"/>'},
+{id:'antenna',n:'Антена',g:'roof',s:'roof',m:2,w:24,h:40,a:'<path d="M0 0V-28M-8-22h16M-6-16h12M-4-10h8" stroke="#14123A" stroke-width="2" stroke-linecap="round"/><path d="M-7-34q7-6 14 0M-11-38q11-10 22 0" stroke="#3939FF" stroke-width="1.6" fill="none" stroke-linecap="round"/>'},
+{id:'books',n:'Стос книжок',g:'roof',s:'roof',m:2,w:20,h:14,a:'<rect x="-6" y="-12" width="12" height="4" rx="1" fill="#F2BB05"/><rect x="-8" y="-8" width="16" height="4" rx="1" fill="#3939FF"/><rect x="-7" y="-4" width="14" height="4" rx="1" fill="#FF5B22"/>'},
+{id:'solar',n:'Сонячні панелі',g:'roof',s:'roof',m:2,w:36,h:12,a:'<rect x="-17" y="-8" width="16" height="8" fill="#2D4B8E"/><rect x="1" y="-8" width="16" height="8" fill="#2D4B8E"/><path d="M-9-8V0M-17-4H-1M9-8V0M1-4H17" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>'},
+{id:'vane',n:'Флюгер',g:'roof',s:'roof',m:1,w:40,h:30,a:'<rect x="-1" y="-26" width="2.4" height="26" rx="1" fill="#14123A"/><circle cx=".2" cy="-26" r="2.6" fill="#F2BB05"/><g class="vane"><path d="M-14-20h28" stroke="#14123A" stroke-width="2.4"/><path d="M12-25l8 5-8 5Z" fill="#14123A"/><path d="M-14-20l-4-5h6l3 5-3 5h-6Z" fill="#FF5B22"/></g>'},
+{id:'tree',n:'Дерево',g:'yard',s:'ground',m:5,w:40,h:46,a:'<rect x="-3" y="-16" width="6" height="16" fill="#8A5A3B"/><circle cx="0" cy="-30" r="15" fill="#3E9B5B"/><circle cx="-8" cy="-24" r="9" fill="#55B574"/><circle cx="9" cy="-26" r="8" fill="#55B574"/>'},
+{id:'fir',n:'Ялинка',g:'yard',s:'ground',m:4,w:36,h:48,a:'<rect x="-2.5" y="-6" width="5" height="6" fill="#8A5A3B"/><path d="M0-48 11-28H-11ZM0-38 14-16H-14ZM0-26 17-4H-17Z" fill="#2F8A57"/><circle cx="-5" cy="-14" r="1.8" fill="#F2BB05"/><circle cx="6" cy="-20" r="1.8" fill="#FF5B22"/>'},
+{id:'bike',n:'Велосипед',g:'yard',s:'ground',m:2,w:34,h:24,a:'<circle cx="-11" cy="-8" r="8" fill="none" stroke="#14123A" stroke-width="2"/><circle cx="11" cy="-8" r="8" fill="none" stroke="#14123A" stroke-width="2"/><path d="M-11-8-4-16H5L11-8M-4-16 0-8H-11M5-16 3-20H8" stroke="#FF5B22" stroke-width="2" fill="none" stroke-linejoin="round"/><rect x="-8" y="-19" width="7" height="2.4" rx="1" fill="#14123A"/>'},
+{id:'bench',n:'Лавка',g:'yard',s:'ground',m:3,w:38,h:24,a:'<rect x="-17" y="-12" width="34" height="4" rx="1" fill="#8A5A3B"/><rect x="-17" y="-22" width="34" height="3.4" rx="1" fill="#8A5A3B"/><rect x="-15" y="-22" width="2.4" height="14" fill="#5E5D79"/><rect x="12.6" y="-22" width="2.4" height="14" fill="#5E5D79"/><rect x="-14" y="-8" width="3" height="8" fill="#5E5D79"/><rect x="11" y="-8" width="3" height="8" fill="#5E5D79"/>'},
+{id:'lamp',n:'Ліхтар',g:'yard',s:'ground',m:4,w:20,h:50,a:'<rect x="-1.5" y="-40" width="3" height="40" fill="#14123A"/><rect x="-5" y="-4" width="10" height="4" rx="1" fill="#14123A"/><path d="M-6-40h12l-2-6h-8Z" fill="#14123A"/><circle cx="0" cy="-45" r="4.6" fill="#F2BB05"/><circle cx="0" cy="-45" r="8" fill="#F2BB05" opacity=".25" class="tw"/>'},
+{id:'mailbox',n:'Поштова скринька',g:'yard',s:'ground',m:2,w:22,h:30,a:'<rect x="-1.5" y="-14" width="3" height="14" fill="#8A5A3B"/><rect x="-9" y="-27" width="18" height="13" rx="5" fill="#3939FF"/><rect x="5" y="-33" width="2.4" height="8" fill="#FF5B22"/><rect x="-5" y="-22" width="8" height="1.6" rx=".8" fill="#fff" opacity=".7"/>'},
+{id:'star',n:'Зірка',g:'sky',s:'sky',m:5,w:28,h:24,a:'<path class="tw" d="m0-18 4.4 9.6 10.4 1.2-7.8 7 2.2 10.4-9.2-5.4-9.2 5.4 2.2-10.4-7.8-7 10.4-1.2Z" fill="#F2BB05"/>'},
+{id:'balloon',n:'Кулька',g:'sky',s:'sky',m:4,w:34,h:70,a:'<g class="fl"><ellipse cx="0" cy="-52" rx="14" ry="17" fill="#FF5B22"/><path d="M-2-35l2 3 2-3Z" fill="#FF5B22"/><path d="M0-32q-4 16 2 32" stroke="#5E5D79" stroke-width="1.4" fill="none"/></g>'},
+{id:'kite',n:'Повітряний змій',g:'sky',s:'sky',m:3,w:30,h:60,a:'<g class="fl"><path d="M0-58 14-42 0-22-14-42Z" fill="#3939FF"/><path d="M0-58 14-42 0-22Z" fill="#FF5B22"/><path d="M0-58V-22M-14-42H14" stroke="#14123A" stroke-width="1" opacity=".5"/><path d="M0-22q-7 6 0 11t0 11" stroke="#14123A" stroke-width="1.4" fill="none"/><circle cx="-3" cy="-14" r="2.2" fill="#F2BB05"/><circle cx="3" cy="-6" r="2.2" fill="#DBB8FF"/></g>'},
+{id:'moon',n:'Місяць',g:'sky',s:'sky',m:1,w:26,h:28,a:'<path class="tw" d="M6-28A13 13 0 1 0 6 0A10 10 0 1 1 6-28Z" fill="#F2BB05"/>'},
+{id:'sun',n:'Сонце',g:'sky',s:'sky',m:1,w:34,h:34,a:'<g stroke="#F2BB05" stroke-width="2.4" stroke-linecap="round"><path d="M0-34v-4M0-4v4M-17-19h-4M17-19h4M-12-31l-3-3M12-31l3-3M-12-7l-3 3M12-7l3 3"/></g><circle cx="0" cy="-19" r="9" fill="#F2BB05"/>'},
+{id:'rainbow',n:'Веселка',g:'sky',s:'sky',m:2,w:56,h:28,a:'<g fill="none" stroke-width="5"><path d="M-24 0a24 24 0 0 1 48 0" stroke="#FF5B22"/><path d="M-19 0a19 19 0 0 1 38 0" stroke="#F2BB05"/><path d="M-14 0a14 14 0 0 1 28 0" stroke="#3939FF"/><path d="M-9 0a9 9 0 0 1 18 0" stroke="#DBB8FF"/></g>'},
+{id:'plane',n:'Літачок',g:'sky',s:'sky',m:3,w:46,h:26,a:'<g class="fl"><path d="M-22-6 22-18-2 0Z" fill="#fff" stroke="#14123A" stroke-width="1.5" stroke-linejoin="round"/><path d="M-2 0l4-10 20-8" stroke="#14123A" stroke-width="1.5" fill="none"/></g>'},
+{id:'cloud',n:'Хмарка',g:'sky',s:'sky',m:4,w:44,h:24,a:'<g class="fl" fill="#DDE0F2"><rect x="-18" y="-9" width="36" height="9" rx="4.5"/><circle cx="-7" cy="-11" r="8"/><circle cx="4" cy="-15" r="10"/><circle cx="12" cy="-10" r="7"/></g>'},
+];
+const TT={};T.forEach(t=>{TT[t.id]=t;t.slots=t.s.split(' ')});
+const TABS=[['pets','Тварини'],['deco','Прикраси'],['roof','Дах'],['yard','Двір'],['sky','Небо']];
+const art=t=>t.a==='DOTS'?dots():t.a;
 
-  // Атрибути. Початок координат — середина низу.
-  const garland = w => { const cs = ['#F2BB05', '#FF5B22', '#AEE6ED', '#DBB8FF', '#F2BB05', '#FF5B22']; let s = `<path d="M${-w/2+4} 0Q0 14 ${w/2-4} 0" stroke="#14123A" stroke-width="1.5" fill="none"/>`;
-    cs.forEach((c, i) => { const t = .1 + i * .16, x = (-w/2+4) + t * (w - 8), y = 2 * t * (1 - t) * 14 + 4; s += `<circle class="bulb" style="--i:${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${c}"/>`; }); return s; };
-  const ITEMS = [
-    { id: 'cat', n: 'Кіт', k: 'roof', w: 30, h: 30, s: '<g class="fly"><path d="M-11 0Q-12-12-4-13H4Q10-12 10 0Z" fill="#14123A"/><circle cx="5" cy="-17" r="6" fill="#14123A"/><path d="M1.5-21 2-29 7-23ZM10.5-21 10-29 5-23Z" fill="#14123A"/><circle cx="3.5" cy="-17.5" r="1" fill="#F2BB05"/><circle cx="7" cy="-17.5" r="1" fill="#F2BB05"/><path d="M-10-2Q-20-4-17-14" stroke="#14123A" stroke-width="3" stroke-linecap="round" fill="none"/></g>', st: { h: 3, x: 455 } },
-    { id: 'chimney', n: 'Димар', k: 'roof', w: 22, h: 64, back: 1, s: '<rect x="-7" y="-38" width="14" height="46" fill="#14123A"/><circle class="smoke" cx="0" cy="-46" r="7" fill="#C9C7DA"/><circle class="smoke" cx="2" cy="-54" r="6" fill="#C9C7DA"/>', st: { h: 1, x: 212 } },
-    { id: 'star', n: 'Зірка', k: 'sky', w: 28, h: 24, s: '<path class="twinkle" d="m0-16 4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#F2BB05"/>', st: { h: 'sky', x: 708, y: 2 } },
-    { id: 'balloon', n: 'Повітряна кулька', k: 'sky', w: 34, h: 82, s: '<g class="balloon"><ellipse cx="0" cy="-60" rx="16" ry="20" fill="#FF5B22"/><path d="M0-40q-4 20 2 40" stroke="#5E5D79" stroke-width="1.5" fill="none"/></g>', st: { h: 'sky', x: 860, y: 20 } },
-    { id: 'garland', n: 'Гірлянда', k: 'wall', w: 100, h: 24, s: garland(100), tray: 1 },
-    { id: 'dog', n: 'Собака', k: 'roof', w: 44, h: 34, s: '<g><rect x="-9" y="-7" width="3.6" height="7" fill="#B9773A"/><rect x="5" y="-7" width="3.6" height="7" fill="#B9773A"/><path class="wag" d="M-12-14Q-21-21-17-27" stroke="#D99A5B" stroke-width="3.2" stroke-linecap="round" fill="none"/><ellipse cx="0" cy="-12" rx="13" ry="7" fill="#D99A5B"/><circle cx="13" cy="-21" r="6.2" fill="#D99A5B"/><ellipse cx="9.5" cy="-21" rx="2.6" ry="5" fill="#8A5A2B" transform="rotate(14 9.5 -21)"/><ellipse cx="19" cy="-18.5" rx="3.6" ry="2.6" fill="#F6D7A8"/><circle cx="21.2" cy="-19.4" r="1.3" fill="#14123A"/><circle cx="14.6" cy="-22.6" r="1.1" fill="#14123A"/></g>' },
-    { id: 'flowers', n: 'Квіти', k: 'roof', w: 26, h: 36, s: '<path d="M-4-10Q-5-18-7-24M0-10V-28M4-10Q5-17 7-22" stroke="#2FA36B" stroke-width="1.8" fill="none"/><circle cx="-7" cy="-26" r="4.2" fill="#DBB8FF"/><circle cx="0" cy="-30" r="4.2" fill="#F2BB05"/><circle cx="7" cy="-24" r="4.2" fill="#FF7FB5"/><circle cx="-7" cy="-26" r="1.4" fill="#fff"/><circle cx="0" cy="-30" r="1.4" fill="#fff"/><circle cx="7" cy="-24" r="1.4" fill="#fff"/><path d="M-9 0-7-10H7L9 0Z" fill="#E2682F"/>' },
-    { id: 'kite', n: 'Повітряний змій', k: 'sky', w: 30, h: 60, s: '<g class="balloon"><path d="M0-58 14-42 0-22-14-42Z" fill="#3939FF"/><path d="M0-58 14-42 0-22Z" fill="#FF5B22"/><path d="M0-58V-22M-14-42H14" stroke="#14123A" stroke-width="1" opacity=".5"/><path d="M0-22q-7 6 0 11t0 11" stroke="#14123A" stroke-width="1.4" fill="none"/><circle cx="-3" cy="-14" r="2.2" fill="#F2BB05"/><circle cx="3" cy="-6" r="2.2" fill="#DBB8FF"/></g>' },
-    { id: 'rainbow', n: 'Веселка', k: 'roof', w: 52, h: 24, s: '<g fill="none" stroke-width="4.5"><path d="M-22 0a22 22 0 0 1 44 0" stroke="#FF5B22"/><path d="M-17.5 0a17.5 17.5 0 0 1 35 0" stroke="#F2BB05"/><path d="M-13 0a13 13 0 0 1 26 0" stroke="#3939FF"/><path d="M-8.5 0a8.5 8.5 0 0 1 17 0" stroke="#DBB8FF"/></g>' },
-    { id: 'flag', n: 'Прапорець', k: 'roof', w: 28, h: 42, s: '<rect x="-1" y="-40" width="2" height="40" fill="#14123A"/><g class="wave"><rect x="1" y="-40" width="22" height="7" fill="#3939FF"/><rect x="1" y="-33" width="22" height="7" fill="#F2BB05"/></g>' },
-  ];
+// Стан
+const DEF=[{t:'chimney',h:0,s:'roof',x:62},{t:'flag',h:1,s:'roof',x:30},{t:'cat',h:2,s:'roof',x:30},{t:'tree',h:3,s:'ground',x:122},{t:'balloon',h:4,s:'sky',x:92,y:62},{t:'dog',h:5,s:'ground',x:112},{t:'garland',h:6,s:'wall',x:70},{t:'star',h:7,s:'sky',x:30,y:30},{t:'flowers',h:8,s:'ground',x:20},{t:'cloud',h:1,s:'sky',x:100,y:38},{t:'bike',h:3,s:'ground',x:18}];
+let st={items:DEF.map(d=>({...d})),lit:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.items))st={items:s.items.filter(i=>TT[i.t]&&i.h>=0&&i.h<N),lit:s.lit||null}}catch(e){}
+const lit=new Set(st.lit||(()=>{const a=[];for(let h=0;h<N;h++){const c=[5,3,2,4,1,6,3,5,2][h];for(let k=0;k<c;k++)a.push(h+'-'+k)}return a})());
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({items:st.items,lit:[...lit]}))}catch(e){}};
+let uid=0;const nodes=new Map();
+let cols=9;
+const colsFor=()=>N;
+const cell=h=>({c:h%cols,r:Math.floor(h/cols)});
+const org=h=>{const {c,r}=cell(h);return{x:c*CW,y:r*CH}};
 
-  const mid = svg.querySelector('#cityHouses'); // порожні групи в розмітці
-  const gBack = svg.querySelector('#cityBack'), gFront = svg.querySelector('#cityItems'), gTray = svg.querySelector('#cityTrayBg');
-  // Будинки
-  const lit = new Set();
-  const winEls = {};
-  H.forEach((h, i) => {
-    const g = el('g', {}, mid);
-    el('path', { d: `M${h.x} ${GROUND}V${h.eave}L${h.mid} ${h.apex}L${h.x + h.w} ${h.eave}V${GROUND}Z`, fill: h.c }, g);
-    const ww = Math.round(h.w * .19), off = h.w * .19; let r = 0;
-    for (let y = h.eave + 18; y + 16 <= 190; y += 34, r++) [-1, 1].forEach((sg, c) => {
-      const id = `${i}-${r}-${c}`, x = h.mid + sg * off - ww / 2;
-      const w = el('rect', { class: 'win', x: x.toFixed(1), y, width: ww, height: 16, rx: 4, 'data-id': id }, g);
-      winEls[id] = w;
-      const hit = el('rect', { x: x - 5, y: y - 5, width: ww + 10, height: 26, fill: 'transparent', style: 'cursor:pointer' }, g);
-      hit.addEventListener('click', () => { lit.has(id) ? lit.delete(id) : lit.add(id); w.classList.toggle('on', lit.has(id)); save(); });
-    });
-  });
-  el('rect', { x: 0, y: 198, width: 1160, height: 4, fill: '#E8E5EF' }, mid);
-  el('rect', { x: 0, y: TRAY_Y, width: 1160, height: 92, rx: 18, style: 'fill:var(--soft)' }, gTray);
-
-  // Стан
-  const fresh = () => { const o = {}; ITEMS.forEach(it => o[it.id] = it.st ? { ...it.st } : { h: 'tray' }); return o; };
-  let state = fresh();
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { ITEMS.forEach(it => { const v = s.items && s.items[it.id]; if (v && (v.h === 'tray' || v.h === 'sky' || H[v.h])) state[it.id] = v; }); (s.lit || []).forEach(id => winEls[id] && lit.add(id)); } } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ items: state, lit: [...lit] })); } catch (e) {} };
-
-  const nodes = {};
-  ITEMS.forEach(it => {
-    const g = el('g', { class: 'it', tabindex: 0, role: 'button', 'aria-label': it.n + '. Перетягни на дах' }, it.back ? gBack : gFront);
-    const pos = el('g', { class: 'pos' }, g);
-    el('rect', { x: -it.w / 2 - 6, y: -it.h - 6, width: it.w + 12, height: it.h + 12, fill: 'transparent' }, pos);
-    const body = el('g', { class: 'lift' }, pos); body.innerHTML = it.s;
-    nodes[it.id] = { g, pos, body, it };
-  });
-  const trayX = () => { const ids = ITEMS.filter(i => state[i.id].h === 'tray'); const gap = Math.min(150, 1160 / (ids.length + 1)); const m = {}; ids.forEach((it, k) => m[it.id] = gap * (k + 1) + (1160 - gap * (ids.length + 1)) / 2); return m; };
-  const place = (it, nd) => {
-    const s = state[it.id]; let x, y;
-    if (s.h === 'tray') { x = trayX()[it.id]; y = TRAY_BASE; }
-    else if (s.h === 'sky') { x = s.x; y = s.y; }
-    else { const h = H[s.h]; if (it.k === 'wall') { x = h.mid; y = h.eave + 6; nd.body.innerHTML = garland(h.w); } else { x = clamp(s.x, h.x + 10, h.x + h.w - 10); y = roofY(h, x); } }
-    nd.pos.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); nd.x = x; nd.y = y;
-  };
-  const layout = () => ITEMS.forEach(it => place(it, nodes[it.id]));
-  layout();
-  H.forEach((h, i) => 0);
-  Object.keys(winEls).forEach(id => winEls[id].classList.toggle('on', lit.has(id)));
-
-  const pt = svg.createSVGPoint();
-  const toSvg = e => { pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
-  const drop = (it, x, y) => {
-    const s = state[it.id];
-    if (y > TRAY_Y - 4) { s.h = 'tray'; delete s.x; delete s.y; }
-    else if (it.k === 'sky') { const h = houseAt(x); const max = (h ? roofY(h, clamp(x, h.x, h.x + h.w)) : GROUND) - 6; s.h = 'sky'; s.x = clamp(x, 20, 1140); s.y = clamp(y, -66 + it.h, max); }
-    else { s.h = H.indexOf(nearest(x)); s.x = x; delete s.y; }
-  };
-  ITEMS.forEach(it => {
-    const nd = nodes[it.id]; let drag = null;
-    nd.g.addEventListener('pointerdown', e => {
-      if (e.button) return; e.preventDefault();
-      const p = toSvg(e); drag = { dx: p.x - nd.x, dy: p.y - nd.y };
-      if (!it.back) gFront.appendChild(nd.g); nd.g.classList.add('drag'); nd.g.setPointerCapture(e.pointerId);
-    });
-    nd.g.addEventListener('pointermove', e => { if (!drag) return; const p = toSvg(e); nd.x = p.x - drag.dx; nd.y = p.y - drag.dy; nd.pos.setAttribute('transform', `translate(${nd.x.toFixed(1)} ${nd.y.toFixed(1)})`); });
-    const end = e => { if (!drag) return; drag = null; nd.g.classList.remove('drag'); const p = toSvg(e); drop(it, nd.x, nd.y); layout(); save(); nd.g.classList.add('land'); setTimeout(() => nd.g.classList.remove('land'), 400); };
-    nd.g.addEventListener('pointerup', end); nd.g.addEventListener('pointercancel', end);
-    nd.g.addEventListener('keydown', e => {
-      const s = state[it.id], d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (e.key === 'Escape' || e.key === 'Delete') { s.h = 'tray'; }
-      else if (d) { if (s.h === 'tray') { s.h = d > 0 ? 0 : H.length - 1; s.x = H[s.h].mid; if (it.k === 'sky') { s.x = H[s.h].mid; s.y = -20 + it.h; s.h = 'sky'; } }
-        else if (s.h === 'sky') s.x = clamp(s.x + 50 * d, 20, 1140); else s.h = clamp(s.h + d, 0, H.length - 1); s.x = s.h === 'sky' || s.x === undefined ? s.x : H[s.h].mid; }
-      else if (e.key === 'Enter' || e.key === ' ') { s.h = 'tray'; } else return;
-      e.preventDefault(); layout(); save();
-    });
-  });
-  const reset = document.getElementById('cityReset');
-  if (reset) reset.addEventListener('click', () => { state = fresh(); lit.clear(); Object.values(winEls).forEach(w => w.classList.remove('on')); nodes.garland.body.innerHTML = garland(100); layout(); save(); });
+function drawHouses(){
+  gH.textContent='';gL.textContent='';
+  const rows=Math.ceil(N/cols);svg.setAttribute('viewBox',`0 0 ${cols*CW} ${rows*CH}`);
+  // зірки на нічному тлі
+  for(let i=0;i<cols*rows*5;i++){const x=(i*97%(cols*CW)),y=(i*53%(rows*CH));el('circle',{class:'ns',cx:x,cy:y,r:.8+(i%3)*.5,fill:'#fff',style:`animation-delay:${(i%7)*.4}s`},gL)}
+  for(let h=0;h<N;h++){
+    const o=org(h),hh=hhOf(h),hx=o.x+HX,top=o.y+GY-hh,g=el('g',{class:'hs'},gH);
+    el('rect',{class:'bd',x:hx,y:top,width:HW,height:hh,fill:COLORS[h%5]},g);
+    el('rect',{x:hx,y:top,width:HW,height:4,fill:'#14123A','fill-opacity':.18},g);
+    el('rect',{x:hx,y:top+hh-2,width:HW,height:2,fill:'#14123A','fill-opacity':.35},g);
+    for(let r=0;r<RW[h];r++)for(let c=0;c<3;c++){
+      const k=r*3+c,id=h+'-'+k,x=hx+6+c*30,y=top+14+r*27,on=lit.has(id);
+      el('rect',{x:x+3,y:y+17,width:14,height:3,fill:'#14123A','fill-opacity':.22},g);
+      const gl=el('rect',{class:'glow',x:x-1,y:y-4,width:22,height:24,rx:6,fill:'#FFD84D',opacity:on?1:0},g);
+      const w=el('rect',{class:'win',x:x+3,y,width:14,height:16,rx:2},g);
+      const paint=n=>{w.setAttribute('fill',n?'#FFF0A6':'#14123A');w.setAttribute('fill-opacity',n?1:.3);gl.setAttribute('opacity',n?1:0);w.classList.toggle('on',n)};paint(on);
+      const hit=el('rect',{x:x-3,y:y-4,width:26,height:28,fill:'transparent',style:'cursor:pointer'},g);
+      hit.addEventListener('click',()=>{const n=!lit.has(id);n?lit.add(id):lit.delete(id);paint(n);save()});
+    }
+    el('rect',{x:o.x+4,y:o.y+GY,width:CW-8,height:1.5,fill:'#E8E5EF',class:'gl'},g);
+  }
+}
+function wallIndex(it){return st.items.filter(i=>i.s==='wall'&&i.h===it.h).indexOf(it)}
+function posOf(it){
+  const o=org(it.h),top=o.y+GY-hhOf(it.h);
+  if(it.s==='roof')return{x:o.x+HX+clamp(it.x,8,HW-8),y:top};
+  if(it.s==='ground')return{x:o.x+clamp(it.x,10,CW-10),y:o.y+GY};
+  if(it.s==='sky'){const t=TT[it.t];return{x:o.x+clamp(it.x,16,CW-16),y:o.y+clamp(it.y,t.h+4,Math.max(t.h+4,GY-hhOf(it.h)-4))}}
+  return{x:o.x+HX+HW/2,y:top+7+Math.max(0,wallIndex(it))*13};
+}
+function place(it){const n=nodes.get(it),p=posOf(it);n.x=p.x;n.y=p.y;n.pos.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`)}
+function layout(){st.items.forEach(place)}
+function makeNode(it){
+  const t=TT[it.t],g=el('g',{class:'it',tabindex:0,role:'button','aria-label':t.n+'. Перетягни на будинок'},gI);
+  const pos=el('g',{class:'pos'},g);
+  const hw=Math.max(t.w/2+8,32),hh2=Math.max(t.h+8,58);el('rect',{x:-hw,y:-hh2,width:hw*2,height:hh2+8,fill:'transparent'},pos);
+  el('g',{class:'lift'},pos).innerHTML=art(t);
+  const n={g,pos,it,x:0,y:0,drag:null};nodes.set(it,n);
+  g.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();const p=toSvg(e),up=e.pointerType==='touch'?34:0;begin(n,e,p.x-n.x,p.y-n.y+up);if(up){n.y=p.y-(p.y-n.y+up);n.pos.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`)}});
+  g.addEventListener('pointermove',e=>{if(!n.drag)return;const sc=svg.parentNode,sr=sc.getBoundingClientRect();if(e.clientX<sr.left+40)sc.scrollLeft-=12;else if(e.clientX>sr.right-40)sc.scrollLeft+=12;const p=toSvg(e);n.x=p.x-n.drag.dx;n.y=p.y-n.drag.dy;n.pos.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`)});
+  const end=e=>{if(!n.drag)return;n.drag=null;g.classList.remove('drag');const b=svg.getBoundingClientRect();
+    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom||e.type==='pointercancel'&&false){remove(it);return}
+    drop(it,n.x,n.y);layout();save();g.classList.add('land');setTimeout(()=>g.classList.remove('land'),400)};
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  g.addEventListener('keydown',e=>{
+    if(e.key==='Delete'||e.key==='Backspace'){remove(it);e.preventDefault();return}
+    const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
+    it.h=(it.h+d+N)%N;layout();save();e.preventDefault()});
+  return n;
+}
+svg.addEventListener('touchmove',e=>{if(svg.querySelector('.drag'))e.preventDefault()},{passive:false});
+function begin(n,e,dx,dy){gI.appendChild(n.g);n.drag={dx,dy};n.g.classList.add('drag');n.g.setPointerCapture(e.pointerId)}
+const pt=svg.createSVGPoint();
+function toSvg(e){pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+function remove(it){const n=nodes.get(it);if(n){n.g.remove();nodes.delete(it)}st.items=st.items.filter(i=>i!==it);save();refreshTray()}
+function drop(it,x,y){
+  const t=TT[it.t],rows=Math.ceil(N/cols);
+  const col=clamp(Math.floor(x/CW),0,cols-1),row=clamp(Math.floor(y/CH),0,rows-1);
+  let h=row*cols+col;if(h>=N)h=N-1;
+  const o=org(h),lx=x-o.x,ly=y-o.y,tr=GY-hhOf(h);
+  const anchor={roof:tr,ground:GY,wall:tr+10,sky:clamp(ly,0,tr)};
+  let best=t.slots[0],bd=1e9;t.slots.forEach(s=>{const d=Math.abs(ly-anchor[s]);if(d<bd){bd=d;best=s}});
+  it.h=h;it.s=best;
+  if(best==='roof')it.x=clamp(lx-HX,8,HW-8);else if(best==='ground')it.x=clamp(lx,10,CW-10);else if(best==='sky'){it.x=clamp(lx,16,CW-16);it.y=clamp(ly,t.h+4,Math.max(t.h+4,tr-4))}else it.x=HW/2;
+}
+function add(tid,auto){
+  const t=TT[tid];if(st.items.filter(i=>i.t===tid).length>=t.m)return null;
+  const load=Array(N).fill(0);st.items.forEach(i=>load[i.h]++);
+  let h=0;for(let k=1;k<N;k++)if(load[k]<load[h])h=k;
+  const s=t.slots[0],it={t:tid,h,s,x:s==='ground'?112:s==='roof'?46:70,y:44};
+  st.items.push(it);const n=makeNode(it);place(it);if(auto){n.g.classList.add('land');setTimeout(()=>n.g.classList.remove('land'),400)}
+  save();refreshTray();return n;
+}
+// Панель
+let tab='pets';
+const tabsEl=$('tabs'),itemsEl=$('items');
+TABS.forEach(([k,l])=>{const b=document.createElement('button');b.className='tab';b.type='button';b.role='tab';b.textContent=l;b.dataset.k=k;b.onclick=()=>{tab=k;buildTray()};tabsEl.appendChild(b)});
+function thumb(t){return `<svg viewBox="${-t.w/2-4} ${-t.h-4} ${t.w+8} ${t.h+8}" aria-hidden="true">${art(t)}</svg>`}
+function buildTray(){
+  [...tabsEl.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===tab));
+  itemsEl.textContent='';
+  T.filter(t=>t.g===tab).forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.className='titem';b.dataset.t=t.id;b.innerHTML=thumb(t)+`<span class="n">${t.n}</span><span class="cnt"></span>`;
+    let sx,sy,pid=null,started=false;
+    b.addEventListener('click',()=>{if(started){started=false;return}add(t.id,true)});
+    b.addEventListener('pointerdown',e=>{if(e.button)return;sx=e.clientX;sy=e.clientY;pid=e.pointerId;started=false});
+    b.addEventListener('pointermove',e=>{if(pid!==e.pointerId||started||b.disabled)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+      if(Math.hypot(dx,dy)<6)return;if(e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx))return;
+      const n=add(t.id,false);if(!n)return;started=true;const p=toSvg(e);n.x=p.x;n.y=p.y;n.pos.setAttribute('transform',`translate(${p.x} ${p.y})`);begin(n,e,0,0)});
+    b.addEventListener('pointerup',()=>{pid=null});
+    itemsEl.appendChild(b)});
+  refreshTray();
+}
+function refreshTray(){[...itemsEl.children].forEach(b=>{const t=TT[b.dataset.t],used=st.items.filter(i=>i.t===t.id).length;b.disabled=used>=t.m;b.querySelector('.cnt').textContent=t.m>1?`${t.m-used}/${t.m}`:''})}
+// Скидання
+const rebuild=()=>{gI.textContent='';nodes.clear();st.items.forEach(makeNode);drawHouses();layout();refreshTray()};
+$('cityReset').onclick=()=>{st.items=DEF.map(d=>({...d}));lit.clear();for(let h=0;h<N;h++){const c=[5,3,2,4,1,6,3,5,2][h];for(let k=0;k<c;k++)lit.add(h+'-'+k)}rebuild();save()};
+$('cityClear').onclick=()=>{st.items=[];rebuild();save()};
+// День і ніч
+const SUN='<circle cx="12" cy="12" r="4.6" fill="#F2BB05"/><g stroke="#F2BB05" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M5 5l1.7 1.7M17.3 17.3 19 19M5 19l1.7-1.7M17.3 6.7 19 5"/></g>',MOON='<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="#5B4FA0"/>';
+let night=false;try{night=localStorage.getItem('dakhy-city-night')==='1'}catch(e){}
+const setMode=()=>{$('game').classList.toggle('night',night);$('cityMode').setAttribute('aria-pressed',night);$('modeIc').innerHTML=night?SUN:MOON;$('modeTx').textContent=night?'День':'Ніч'};
+$('cityMode').onclick=()=>{night=!night;try{localStorage.setItem('dakhy-city-night',night?'1':'0')}catch(e){}setMode()};setMode();
+// Адаптація
+const apply=()=>{const c=colsFor($('game').clientWidth+32);if(c!==cols||!gH.firstChild){cols=c;drawHouses();layout()}};
+new ResizeObserver(apply).observe($('game'));
+st.items.forEach(makeNode);cols=colsFor($('game').clientWidth+32);drawHouses();layout();buildTray();
 })();
+
 </script>
 </body>
 </html>
